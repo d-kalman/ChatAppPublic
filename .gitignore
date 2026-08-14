@@ -1,0 +1,7 @@
+vcpkg_installed/
+CMakeFiles/
+build/
+out/
+/dump
+/.vs
+/server.cfg
