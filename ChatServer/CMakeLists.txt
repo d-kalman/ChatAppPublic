@@ -28,6 +28,8 @@ if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET ChatServer PROPERTY CXX_STANDARD 20)
 endif()
 
+set(Boost_ADDITIONAL_VERSIONS "1.89")
+set(Boost_DIR "C:/local/boost_1_89_0/lib64-msvc-14.3/cmake/Boost-1.89.0")
 FIND_PACKAGE(Boost)
 IF (Boost_FOUND)
     INCLUDE_DIRECTORIES(${Boost_INCLUDE_DIRS})

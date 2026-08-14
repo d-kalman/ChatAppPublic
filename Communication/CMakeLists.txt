@@ -12,6 +12,7 @@ endif()
 #SET(CMAKE_PREFIX_PATH ${CMAKE_PREFIX_PATH} "C:/local/boost_1_89_0/lib64-msvc-14.3/cmake/Boost-1.89.0")
 
 set(Boost_ADDITIONAL_VERSIONS "1.89")
+set(Boost_DIR "C:/local/boost_1_89_0/lib64-msvc-14.3/cmake/Boost-1.89.0")
 find_package(Boost CONFIG REQUIRED)
 
 IF (Boost_FOUND)
