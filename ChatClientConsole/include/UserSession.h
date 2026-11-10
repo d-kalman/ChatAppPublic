@@ -8,6 +8,7 @@
 #include <mutex>
 #include "ICommand.h"
 
+#include "MessageClient.h"
 #include "GUI.h"
 
 class UserSession {
@@ -32,6 +33,7 @@ public:
 	std::string chatroom_id;
 	std::time_t last_message_update;
 	std::shared_ptr<GUI> ui;
+	std::unique_ptr<MessageClient> message_client;
 private:
 	void terminate();
 	bool session_ended = false;

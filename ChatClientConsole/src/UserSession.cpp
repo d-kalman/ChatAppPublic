@@ -53,6 +53,7 @@ void UserSession::terminate() {
 void UserSession::run(std::shared_ptr<GUI> client_ui) {
 	std::string user_input = "";
 	ui = client_ui;
+	message_client = std::make_unique<MessageClient>();
 	bool end_user_input = false;
 	message_update_thread = std::thread{ &UserSession::get_latest_messages_on_thread, this };
 	while (!end_user_input) {

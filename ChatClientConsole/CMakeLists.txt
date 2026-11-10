@@ -5,7 +5,8 @@ add_executable (ChatClient
     "src/UserSession.cpp"
     "include/Commands.h"
     "src/Commands.cpp"
-    "include/MessageRetriever.h"
+    "include/MessageClient.h"
+    "src/MessageClient.cpp"
     "include/GUI.h"
     "src/GUI.cpp"
     "include/GUIImplementation.h"
@@ -13,7 +14,7 @@ add_executable (ChatClient
     "include/ICommand.h"
     "src/Actions.cpp" 
     "include/client_util.h"
-    "src/client_util.cpp")
+    "src/client_util.cpp" )
 
 target_include_directories(ChatClient PUBLIC "./include")
 
@@ -37,6 +38,9 @@ target_link_libraries(ChatClient PUBLIC cpr::cpr)
 
 find_package(unofficial-pdcurses CONFIG REQUIRED)
 target_link_libraries(ChatClient PUBLIC unofficial::pdcurses::pdcurses)
+
+find_package(ixwebsocket CONFIG REQUIRED)
+target_link_libraries(ChatClient PRIVATE ixwebsocket::ixwebsocket)
 
 #find_package(jsoncpp CONFIG REQUIRED)
 #target_link_libraries(ChatClient PUBLIC JsonCpp::JsonCpp)

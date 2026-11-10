@@ -21,7 +21,7 @@ add_executable (ChatServer "./src/ChatServer.cpp"
                             "include/SessionRESTHandlers.h" 
                             "src/SessionRESTHandlers.cpp"
                             "include/SimpleCache.h" 
-                            "src/SimpleCache.cpp")
+                            "src/SimpleCache.cpp" "include/MessageServer.h" "src/MessageServer.cpp")
 target_include_directories(ChatServer PUBLIC "./include")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
@@ -37,6 +37,8 @@ IF (Boost_FOUND)
     ADD_DEFINITIONS( "-DHAS_BOOST" )
 ENDIF()
 
+find_package(ixwebsocket CONFIG REQUIRED)
+target_link_libraries(ChatServer PRIVATE ixwebsocket::ixwebsocket)
 
 target_link_libraries(ChatServer PUBLIC ChatAppData)
 target_link_libraries(ChatServer PUBLIC Communication)

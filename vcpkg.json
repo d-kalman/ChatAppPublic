@@ -6,6 +6,8 @@
     "openssl",
     "libpqxx",
     "pdcurses",
-    "jsoncpp"
+    "jsoncpp",
+    "ixwebsocket"
   ]
 }
+  
