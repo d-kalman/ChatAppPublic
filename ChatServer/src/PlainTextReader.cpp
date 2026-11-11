@@ -48,7 +48,6 @@ void PlainTextReader::close()
 std::vector<std::string> PlainTextReader::parse_data(std::string& data)
 {
     std::vector<std::string> result;
-    /*boost::split(result, data, boost::is_any_of("|")); */
     result = util::parse_input(data, delimiters::internal::delimiter);
     return result;
 }

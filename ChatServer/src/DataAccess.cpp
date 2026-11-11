@@ -1,7 +1,3 @@
-#include <boost/uuid/uuid.hpp>
-#include <boost/uuid/uuid_generators.hpp>
-#include <boost/uuid/uuid_io.hpp>
-
 #include <regex>
 
 #include "util.h"
@@ -38,7 +34,7 @@ std::string DataAccess::write_session_data(std::string user_id) {
 	std::unique_ptr<IDatabaseAccessor> writer = DataBaseConnectionFactory::connection_factory<data_handler_type>();
 	writer->connect(connection_string);
 	std::stringstream str_s;
-	str_s << boost::uuids::random_generator()();
+	str_s << util::generate_uuid();
 
 	std::string session_id = str_s.str();
 	std::time_t time_stamp = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
@@ -95,7 +91,7 @@ std::string DataAccess::write_message(Message& m) {
 	writer->connect(connection_string);
 	m.set_timestamp();
 	std::stringstream str_s;
-	str_s << boost::uuids::random_generator()();
+	str_s << util::generate_uuid();
 
 	std::string message_id = str_s.str();
 	std::regex to_escape("\'|\"");

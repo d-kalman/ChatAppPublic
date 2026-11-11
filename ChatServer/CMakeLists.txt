@@ -28,17 +28,10 @@ if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET ChatServer PROPERTY CXX_STANDARD 20)
 endif()
 
-set(Boost_ADDITIONAL_VERSIONS "1.89")
-set(Boost_DIR "C:/local/boost_1_89_0/lib64-msvc-14.3/cmake/Boost-1.89.0")
-FIND_PACKAGE(Boost)
-IF (Boost_FOUND)
-    INCLUDE_DIRECTORIES(${Boost_INCLUDE_DIRS})
-    INCLUDE_DIRECTORIES(${Boost_INCLUDE_DIRS}/boost)
-    ADD_DEFINITIONS( "-DHAS_BOOST" )
-ENDIF()
-
 find_package(ixwebsocket CONFIG REQUIRED)
-target_link_libraries(ChatServer PRIVATE ixwebsocket::ixwebsocket)
+# bcrypt: mbedtls (static, pulled in by ixwebsocket) uses BCryptGenRandom
+# but the vcpkg port does not propagate the system library.
+target_link_libraries(ChatServer PRIVATE ixwebsocket::ixwebsocket bcrypt)
 
 target_link_libraries(ChatServer PUBLIC ChatAppData)
 target_link_libraries(ChatServer PUBLIC Communication)

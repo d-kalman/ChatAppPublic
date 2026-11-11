@@ -1,6 +1,5 @@
 #pragma once
 
-#define RESTINIO_USE_BOOST_ASIO
 #include <restinio\core.hpp>
 
 using router_t = restinio::router::express_router_t<>;

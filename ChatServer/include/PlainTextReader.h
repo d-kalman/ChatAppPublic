@@ -4,8 +4,6 @@
 #include<iostream>
 #include<string>
 
-#include <boost\algorithm\string.hpp>
-
 #include "IDatabaseAccessor.h"
 #include "util.h"
 
